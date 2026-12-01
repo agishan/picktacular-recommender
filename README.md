@@ -21,9 +21,15 @@ Two surgeons doing the same operation often pull different supplies. Some of tho
 
 On 3,840 candidate pairs across 24 categories, top-5 suggestions were right **37.7%** of the time, against **5.3%** for the overlap-based ranking we started with: about **7× more precise**.
 
-Caveat: the ground-truth labels in the simulation came from an LLM (Claude), not clinicians. The next step is validating against real expert decisions.
+What the simulations also showed:
+
+- **Most of that gain comes from the features, not the learning.** A static ranking that scores the same features with equal weights found more interchangeable pairs in the first 25 reviews than Thompson Sampling (29.1 vs 19.3 of 81). Thompson only pulls ahead in the largest category (sutures) after about 120 reviews, once it has enough feedback.
+- **Less exploration worked better.** Sweeping the exploration parameter, the smallest values tested did best on this data (v = 0.005).
+- **The labels came from an LLM (Claude), not clinicians.** The next step is validating against real expert decisions.
 
 ![Feature selection](figures/feature_information_analysis.png)
+
+![Thompson vs static ranking](figures/learning_proof_cumulative_recall.png)
 
 ## Layout
 
