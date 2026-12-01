@@ -1,0 +1,6 @@
+results/
+*.csv
+*.json
+*.db
+__pycache__/
+.env
